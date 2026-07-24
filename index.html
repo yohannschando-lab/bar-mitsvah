@@ -4096,6 +4096,130 @@ textarea {
   }
 }
 
+
+/* =====================================================================
+   CLIP SOUVENIRS — PHOTOS PLEIN CADRE, SANS BANDES NOIRES
+   ===================================================================== */
+
+.memory-stage {
+  background: transparent !important;
+}
+
+/* Chaque photo remplit totalement la zone du clip */
+.memory-slide {
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.memory-slide img {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: cover !important;
+  object-position: center center !important;
+
+  transform: translate(-50%, -50%) scale(1.04) !important;
+  transform-origin: center center !important;
+
+  filter:
+    brightness(1.02)
+    contrast(1.05)
+    saturate(1.08) !important;
+}
+
+/* Ajustements photo par photo pour supprimer les zones noires
+   et garder Shaï bien centré */
+.memory-slide-1 img {
+  object-position: center 44% !important;
+  transform: translate(-50%, -50%) scale(1.22) !important;
+}
+
+.memory-slide-2 img {
+  object-position: center 50% !important;
+  transform: translate(-50%, -50%) scale(1.16) !important;
+}
+
+.memory-slide-3 img {
+  object-position: center 46% !important;
+  transform: translate(-50%, -50%) scale(1.20) !important;
+}
+
+.memory-slide-4 img {
+  object-position: center 48% !important;
+  transform: translate(-50%, -50%) scale(1.10) !important;
+}
+
+.memory-slide-5 img {
+  object-position: center 46% !important;
+  transform: translate(-50%, -50%) scale(1.06) !important;
+}
+
+.memory-slide-6 img {
+  object-position: center 50% !important;
+  transform: translate(-50%, -50%) scale(1.08) !important;
+}
+
+/* Le fondu reste propre sans révéler du noir autour */
+.memory-vignette {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,7,18,.05) 0%,
+      transparent 18%,
+      transparent 80%,
+      rgba(0,5,15,.18) 100%
+    ) !important;
+}
+
+/* Smartphone : la photo utilise vraiment tout l'espace disponible */
+@media (max-width: 700px) {
+  .memory-stage {
+    width: calc(100vw - 8px) !important;
+    height: calc(100dvh - 136px) !important;
+    background: transparent !important;
+  }
+
+  .memory-slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .memory-slide-1 img {
+    object-position: center 45% !important;
+    transform: translate(-50%, -50%) scale(1.28) !important;
+  }
+
+  .memory-slide-2 img {
+    object-position: center 50% !important;
+    transform: translate(-50%, -50%) scale(1.20) !important;
+  }
+
+  .memory-slide-3 img {
+    object-position: center 47% !important;
+    transform: translate(-50%, -50%) scale(1.24) !important;
+  }
+
+  .memory-slide-4 img {
+    object-position: center 49% !important;
+    transform: translate(-50%, -50%) scale(1.14) !important;
+  }
+
+  .memory-slide-5 img {
+    object-position: center 47% !important;
+    transform: translate(-50%, -50%) scale(1.10) !important;
+  }
+
+  .memory-slide-6 img {
+    object-position: center 50% !important;
+    transform: translate(-50%, -50%) scale(1.10) !important;
+  }
+}
+
 </style>
 </head>
 <body>
