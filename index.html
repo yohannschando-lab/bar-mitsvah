@@ -2074,7 +2074,422 @@
       .merci-check{width:92px;height:92px;font-size:58px;}
     }
 
-  </style>
+  
+    /* ÉCRAN 2 FINAL : BOUTON AU-DESSUS + VISUEL NIVEAU 13 */
+    .welcome-image-only {
+      width: min(1220px, 96vw) !important;
+      min-height: calc(100svh - 58px) !important;
+      padding: clamp(18px, 3vw, 34px) !important;
+      justify-content: center !important;
+      gap: clamp(16px, 2.5vh, 28px) !important;
+      background:
+        radial-gradient(circle at 50% 55%, rgba(0,217,255,.12), transparent 42%),
+        linear-gradient(135deg, rgba(0,10,28,.42), rgba(0,10,28,.18)) !important;
+    }
+
+    .welcome-top-button {
+      order: 1;
+      width: min(560px, 92%) !important;
+      margin: 0 auto !important;
+      flex: 0 0 auto;
+      z-index: 8;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .welcome-full-visual {
+      order: 2;
+      width: 100% !important;
+      min-height: 0;
+      margin: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      flex: 1 1 auto;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .welcome-full-visual::before {
+      display: none !important;
+    }
+
+    .welcome-level-image {
+      width: 100% !important;
+      height: auto !important;
+      max-height: calc(100svh - 170px) !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      border-radius: 20px !important;
+      display: block !important;
+      box-shadow:
+        0 0 32px rgba(0,217,255,.72),
+        0 0 76px rgba(0,140,255,.32) !important;
+      animation: levelImagePulse 3.2s ease-in-out infinite alternate !important;
+    }
+
+    @keyframes levelImagePulse {
+      from {
+        transform: scale(.995);
+        filter:
+          drop-shadow(0 0 14px rgba(0,217,255,.65))
+          brightness(.98);
+      }
+      to {
+        transform: scale(1.01);
+        filter:
+          drop-shadow(0 0 28px rgba(0,217,255,.95))
+          brightness(1.08);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .welcome-image-only {
+        width: 100% !important;
+        min-height: calc(100svh - 24px) !important;
+        padding: 16px 12px !important;
+        gap: 14px !important;
+      }
+
+      .welcome-top-button {
+        width: 94% !important;
+        padding: 14px 12px !important;
+        font-size: clamp(14px, 4.2vw, 18px) !important;
+        letter-spacing: 1.8px !important;
+      }
+
+      .welcome-level-image {
+        max-height: calc(100svh - 120px) !important;
+        border-radius: 14px !important;
+      }
+    }
+
+  
+/* PAGE 2 : bienvenue.png plein écran + bouton superposé */
+.welcome-fullscreen{
+  display:none;
+  position:relative;
+  width:100%;
+  min-height:100svh;
+  padding:0 !important;
+  overflow:hidden;
+  justify-content:center;
+  align-items:center;
+  background:#010712 !important;
+  isolation:isolate;
+}
+
+.welcome-bg-image{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:url("bienvenue.png") center center / cover no-repeat;
+  filter:brightness(.94) contrast(1.08) saturate(1.18);
+  transform:scale(1.02);
+  animation:welcomeBgBreath 5s ease-in-out infinite alternate;
+}
+
+.welcome-fullscreen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 32%, rgba(0,8,22,.10) 68%, rgba(0,0,0,.30) 100%),
+    linear-gradient(180deg, rgba(0,8,22,.04), rgba(0,8,22,.15));
+}
+
+.welcome-grid-glow{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(0,217,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,217,255,.04) 1px, transparent 1px);
+  background-size:38px 38px;
+  mix-blend-mode:screen;
+  opacity:.62;
+  animation:welcomeGridMove 9s linear infinite;
+}
+
+.welcome-scan{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  overflow:hidden;
+  mix-blend-mode:screen;
+}
+
+.welcome-scan::before{
+  content:"";
+  position:absolute;
+  left:-10%;
+  top:-220px;
+  width:120%;
+  height:190px;
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,217,255,.04),
+    rgba(255,255,255,.22),
+    rgba(0,217,255,.08),
+    transparent
+  );
+  filter:blur(4px);
+  animation:welcomeScanMove 4.2s linear infinite;
+}
+
+.welcome-particles{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.welcome-hud-border{
+  position:absolute !important;
+  inset:18px !important;
+  z-index:5 !important;
+  border:2px solid var(--cyan) !important;
+  border-radius:0 !important;
+  box-shadow:
+    0 0 28px rgba(0,217,255,.85),
+    inset 0 0 30px rgba(0,180,255,.18) !important;
+  pointer-events:none;
+}
+
+.welcome-overlay-button{
+  position:absolute !important;
+  z-index:20 !important;
+  left:50%;
+  bottom:clamp(24px,5vh,58px);
+  transform:translateX(-50%);
+  width:min(620px,88vw) !important;
+  margin:0 !important;
+  padding:clamp(15px,2vw,22px) clamp(18px,3vw,34px) !important;
+  color:#fff !important;
+  background:linear-gradient(180deg,rgba(8,32,68,.86),rgba(0,12,36,.88)) !important;
+  border:2px solid #00d9ff !important;
+  border-radius:14px !important;
+  font-size:clamp(16px,2vw,28px) !important;
+  font-weight:700;
+  letter-spacing:clamp(1.5px,.35vw,4px);
+  text-shadow:0 0 14px rgba(0,217,255,.85);
+  box-shadow:
+    0 0 22px rgba(0,217,255,.95),
+    0 0 55px rgba(0,217,255,.40),
+    inset 0 0 24px rgba(0,217,255,.22) !important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  overflow:hidden;
+  cursor:pointer;
+  animation:welcomeButtonPulse 1.4s ease-in-out infinite alternate;
+}
+
+.welcome-overlay-button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-85%;
+  width:58%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
+  transform:skewX(-22deg);
+  animation:welcomeButtonSweep 2.8s ease-in-out infinite;
+}
+
+@keyframes welcomeBgBreath{
+  from{transform:scale(1.01);filter:brightness(.90) contrast(1.06) saturate(1.10);}
+  to{transform:scale(1.035);filter:brightness(1.00) contrast(1.12) saturate(1.22);}
+}
+
+@keyframes welcomeButtonPulse{
+  from{
+    box-shadow:
+      0 0 18px rgba(0,217,255,.72),
+      0 0 38px rgba(0,217,255,.28),
+      inset 0 0 18px rgba(0,217,255,.18);
+  }
+  to{
+    box-shadow:
+      0 0 32px rgba(0,217,255,1),
+      0 0 72px rgba(0,217,255,.48),
+      inset 0 0 32px rgba(0,217,255,.30);
+  }
+}
+
+@keyframes welcomeButtonSweep{
+  0%,48%{left:-85%;}
+  100%{left:135%;}
+}
+
+@media(max-width:700px){
+  .welcome-bg-image{
+    background-size:cover;
+    background-position:center center;
+  }
+
+  .welcome-hud-border{
+    inset:10px !important;
+  }
+
+  .welcome-overlay-button{
+    bottom:20px;
+    width:90vw !important;
+    font-size:clamp(14px,4.3vw,19px) !important;
+    letter-spacing:1.5px;
+    padding:14px 12px !important;
+  }
+}
+
+
+/* =========================================================
+   CORRECTION RESPONSIVE PAGE 2
+   L'image entière reste visible sur ordinateur ET téléphone
+   ========================================================= */
+
+#welcomeScreen.welcome-fullscreen {
+  width: 100vw !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  overflow: hidden !important;
+}
+
+/* On affiche toute l'image sans la couper */
+#welcomeScreen .welcome-bg-image {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: url("bienvenue.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: contain !important;
+  transform: none !important;
+  animation: welcomeResponsiveGlow 4s ease-in-out infinite alternate !important;
+}
+
+/* Fond derrière l'image lorsque le ratio de l'écran est différent */
+#welcomeScreen {
+  background:
+    radial-gradient(circle at center, #06203b 0%, #010b18 55%, #00050d 100%) !important;
+}
+
+/* Bouton superposé et proportionnel */
+#welcomeScreen .welcome-overlay-button {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: clamp(14px, 3.5vh, 42px) !important;
+  transform: translateX(-50%) !important;
+
+  width: min(64vw, 700px) !important;
+  min-width: 280px !important;
+  max-width: calc(100vw - 32px) !important;
+
+  padding: clamp(11px, 1.8vh, 19px) clamp(14px, 2vw, 28px) !important;
+  font-size: clamp(14px, 1.65vw, 25px) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+/* Le cadre HUD suit toujours l'écran */
+#welcomeScreen .welcome-hud-border {
+  inset: clamp(6px, 1.2vw, 18px) !important;
+}
+
+/* Ordinateurs très larges */
+@media (min-aspect-ratio: 16/9) {
+  #welcomeScreen .welcome-bg-image {
+    background-size: contain !important;
+  }
+
+  #welcomeScreen .welcome-overlay-button {
+    bottom: 3vh !important;
+  }
+}
+
+/* Écrans hauts / tablettes */
+@media (max-aspect-ratio: 4/3) {
+  #welcomeScreen .welcome-bg-image {
+    background-size: contain !important;
+  }
+
+  #welcomeScreen .welcome-overlay-button {
+    width: min(82vw, 620px) !important;
+    bottom: 3vh !important;
+  }
+}
+
+/* Téléphones */
+@media (max-width: 700px) {
+  #welcomeScreen.welcome-fullscreen {
+    height: 100svh !important;
+    min-height: 100svh !important;
+  }
+
+  #welcomeScreen .welcome-bg-image {
+    background-size: contain !important;
+    background-position: center center !important;
+  }
+
+  #welcomeScreen .welcome-overlay-button {
+    width: calc(100vw - 32px) !important;
+    min-width: 0 !important;
+    max-width: 520px !important;
+    bottom: max(16px, env(safe-area-inset-bottom)) !important;
+    padding: 13px 10px !important;
+    font-size: clamp(13px, 4vw, 18px) !important;
+    letter-spacing: 1px !important;
+  }
+
+  #welcomeScreen .welcome-hud-border {
+    inset: 6px !important;
+  }
+}
+
+/* Téléphones en mode portrait très étroit */
+@media (max-width: 430px) and (orientation: portrait) {
+  #welcomeScreen .welcome-overlay-button {
+    width: calc(100vw - 24px) !important;
+    font-size: clamp(12px, 3.8vw, 16px) !important;
+  }
+}
+
+/* Téléphones en paysage */
+@media (max-height: 500px) and (orientation: landscape) {
+  #welcomeScreen .welcome-bg-image {
+    background-size: contain !important;
+  }
+
+  #welcomeScreen .welcome-overlay-button {
+    bottom: 10px !important;
+    width: min(58vw, 560px) !important;
+    padding: 9px 12px !important;
+    font-size: clamp(12px, 2vw, 16px) !important;
+  }
+}
+
+@keyframes welcomeResponsiveGlow {
+  from {
+    filter:
+      brightness(.93)
+      contrast(1.07)
+      saturate(1.12)
+      drop-shadow(0 0 5px rgba(0,217,255,.20));
+  }
+  to {
+    filter:
+      brightness(1.02)
+      contrast(1.10)
+      saturate(1.20)
+      drop-shadow(0 0 16px rgba(0,217,255,.48));
+  }
+}
+
+</style>
 </head>
 <body>
 
@@ -2143,36 +2558,17 @@
 </div>
 
 
-<div id="welcomeScreen" class="welcome-screen">
+<div id="welcomeScreen" class="welcome-screen welcome-fullscreen">
+  <div class="welcome-bg-image" aria-hidden="true"></div>
   <div class="welcome-grid-glow"></div>
   <div class="welcome-scan"></div>
   <div class="welcome-particles" id="welcomeParticles"></div>
   <div class="welcome-hud-border"></div>
 
-  <div class="welcome-box">
-    <div class="access-ok">🔓 ACCÈS SÉCURISÉ VALIDÉ</div>
-
-    <h1>BIENVENUE</h1>
-
-    <div id="welcomeFamily" class="family-name">
-      INVITÉ
-    </div>
-
-    <div class="decoded">
-      ✦✦✦ INVITATION DÉCHIFFRÉE ✦✦✦
-    </div>
-
-    <div class="welcome-symbols">
-    	<img src="bienvenue.png" alt="Bienvenue" class="welcome-image">
-
-    </div>
-
-    <button class="continue-btn" onclick="ouvrirFormulaire()">
-      VOIR L’INVITATION
-    </button>
-  </div>
+  <button class="continue-btn welcome-overlay-button" onclick="ouvrirFormulaire()">
+    ▶ ACCÉDER À L’INVITATION
+  </button>
 </div>
-
 
 <div class="card invitation-screen" id="formulaire">
   <div class="invitation-bg-effects"></div>
@@ -2200,7 +2596,7 @@
           <p><span>📅 DATE</span><strong>22 OCTOBRE 2026</strong></p>
           <p><span>⏰ HEURE</span><strong>09H00</strong></p>
           <p><span>📍 LIEU</span><strong>SYNAGOGUE HEKHAL DAVID</strong></p>
-	  <p><span>📍 ADRESSE</span><strong>173 Av. du Général de Gaulle<br>94170 Le Perreux-sur-Marne</strong></p>
+	  <p><span>📍 ADRESSE</span><strong>173 Av. du Général de Gaulle<br>, 94170 Le Perreux-sur-Marne</strong></p>
         </div>
 
         <div class="mission-response">
