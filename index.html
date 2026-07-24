@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bar Mitsvah de Shaï</title>
 
   <style>
@@ -3011,12 +3011,626 @@
   }
 }
 
+
+/* =====================================================================
+   RESPONSIVE MOBILE FINAL
+   Desktop reste proche du rendu actuel.
+   Smartphone : aucune page n'est écrasée horizontalement.
+   ===================================================================== */
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* -------------------- PAGE 1 : INITIALISATION -------------------- */
+
+@media (max-width: 700px) {
+  #intro.boot-screen {
+    width: 100%;
+    min-height: 100dvh !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  /* Sur téléphone, la photo occupe la partie haute.
+     Le bloc de chargement est posé EN DESSOUS, pas sur Shaï. */
+  #intro .photo-zone {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    width: 100% !important;
+    height: 53dvh !important;
+    min-height: 330px !important;
+    overflow: hidden !important;
+  }
+
+  #intro .boot-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 62% center !important;
+    transform: none !important;
+  }
+
+  #intro .photo-zone::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0,6,18,.05) 0%,
+        rgba(0,6,18,.08) 58%,
+        rgba(0,6,18,.48) 82%,
+        rgba(2,5,13,.94) 100%
+      ) !important;
+  }
+
+  #intro .boot-layout {
+    display: block !important;
+    width: 100% !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    padding:
+      max(48dvh, 300px)
+      12px
+      max(18px, env(safe-area-inset-bottom)) !important;
+  }
+
+  #intro .left-panel {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 18px 14px !important;
+
+    background:
+      linear-gradient(180deg, rgba(1,12,30,.92), rgba(1,8,22,.96)) !important;
+    border: 1px solid rgba(0,217,255,.55) !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  #intro .left-panel h1 {
+    margin: 0 0 16px !important;
+    font-size: clamp(27px, 9vw, 42px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: clamp(1px, 1vw, 3px) !important;
+  }
+
+  #intro .steps {
+    margin: 0 0 16px !important;
+    padding-left: 10px !important;
+  }
+
+  #intro .steps p {
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin: 9px 0 !important;
+    font-size: clamp(11px, 3.3vw, 14px) !important;
+    line-height: 1.25 !important;
+  }
+
+  #intro .steps .line-text {
+    min-width: 0 !important;
+  }
+
+  #intro .charge-title {
+    margin: 0 0 10px !important;
+    font-size: clamp(14px, 4vw, 18px) !important;
+    letter-spacing: 2px !important;
+  }
+
+  #intro .progress-row {
+    width: 100% !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+
+  #intro .progress-box {
+    height: 20px !important;
+  }
+
+  #intro .big-percent {
+    width: 58px !important;
+    flex: 0 0 58px !important;
+    font-size: 22px !important;
+  }
+
+  #intro .terminal {
+    display: none !important;
+  }
+
+  #intro .lock-zone {
+    width: 100% !important;
+    min-height: 70px !important;
+    margin: 4px 0 0 !important;
+    padding: 12px !important;
+    gap: 12px !important;
+    border-radius: 0 !important;
+  }
+
+  #intro .lock-icon {
+    width: 44px !important;
+    height: 40px !important;
+    flex: 0 0 44px !important;
+    transform: scale(.78) !important;
+    transform-origin: center !important;
+  }
+
+  #intro .lock-text .main {
+    font-size: clamp(16px, 5vw, 21px) !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  #intro .lock-text .sub {
+    font-size: 9px !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  #intro .final-actions {
+    width: 100% !important;
+    margin-top: 12px !important;
+    gap: 9px !important;
+  }
+
+  #intro .mode-active {
+    padding: 9px 8px !important;
+    font-size: 11px !important;
+    letter-spacing: 1.4px !important;
+    border-radius: 0 !important;
+  }
+
+  #intro .unlock-btn {
+    margin: 0 !important;
+    padding: 13px 10px !important;
+    font-size: clamp(13px, 4vw, 17px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 1px !important;
+    border-radius: 0 !important;
+  }
+
+  /* Le cartouche SHAÏ OS reste un VRAI rectangle */
+  #intro .top-left {
+    top: max(10px, env(safe-area-inset-top)) !important;
+    left: 10px !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: calc(100vw - 70px) !important;
+    padding: 8px 12px !important;
+
+    font-size: clamp(13px, 4.5vw, 19px) !important;
+    letter-spacing: clamp(2px, 1vw, 4px) !important;
+
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    border-radius: 0 !important;
+  }
+
+  #intro .top-right {
+    top: max(18px, env(safe-area-inset-top)) !important;
+    right: 17px !important;
+    font-size: 14px !important;
+  }
+
+  #intro .hud-border {
+    inset: 6px !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* Téléphone paysage : on revient à une disposition compacte latérale. */
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+  #intro .photo-zone {
+    height: 100dvh !important;
+    min-height: 0 !important;
+  }
+
+  #intro .boot-layout {
+    min-height: 100dvh !important;
+    padding: 62px 10px 8px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+  }
+
+  #intro .left-panel {
+    width: min(500px, 56vw) !important;
+    padding: 10px 12px !important;
+    background: rgba(1,8,24,.86) !important;
+  }
+
+  #intro .left-panel h1 {
+    font-size: 25px !important;
+    margin-bottom: 7px !important;
+  }
+
+  #intro .steps p {
+    margin: 4px 0 !important;
+    font-size: 10px !important;
+  }
+
+  #intro .charge-title {
+    font-size: 12px !important;
+    margin-bottom: 5px !important;
+  }
+
+  #intro .progress-row {
+    margin-bottom: 6px !important;
+  }
+
+  #intro .lock-zone {
+    min-height: 48px !important;
+    padding: 6px 9px !important;
+  }
+
+  #intro .final-actions {
+    margin-top: 5px !important;
+  }
+}
+
+/* -------------------- PAGE 2 : HOLOGRAMME -------------------- */
+
+/*
+  Important :
+  l'image est au format paysage. Sur un téléphone vertical,
+  on ne peut PAS remplir 100% de l'écran sans soit l'écraser,
+  soit couper énormément les côtés.
+  Donc :
+  - paysage / ordinateur = cover plein écran
+  - téléphone portrait = contain, proportions intactes
+*/
+
+#welcomeScreen.welcome-fullscreen {
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#welcomeScreen .welcome-bg-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  transform: none !important;
+}
+
+#welcomeScreen .welcome-overlay-button {
+  left: 50% !important;
+  right: auto !important;
+  bottom: clamp(14px, 3vh, 32px) !important;
+  transform: translateX(-50%) !important;
+
+  width: min(620px, calc(100vw - 36px)) !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+
+  border-radius: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Le cadre est rectangulaire partout */
+#welcomeScreen .welcome-hud-border {
+  inset: 6px !important;
+  border-radius: 0 !important;
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  #welcomeScreen {
+    background:
+      radial-gradient(circle at center, #06233f 0%, #010915 58%, #00040b 100%) !important;
+  }
+
+  #welcomeScreen .welcome-bg-image {
+    /* pas d'écrasement sur téléphone */
+    background-size: contain !important;
+    background-position: center 44% !important;
+  }
+
+  #welcomeScreen .welcome-overlay-button {
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: calc(100vw - 24px) !important;
+    padding: 12px 8px !important;
+    font-size: clamp(12px, 4.1vw, 17px) !important;
+    letter-spacing: 1px !important;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+  #welcomeScreen .welcome-bg-image {
+    background-size: cover !important;
+  }
+
+  #welcomeScreen .welcome-overlay-button {
+    bottom: 8px !important;
+    width: min(520px, 58vw) !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* -------------------- PAGE 3 : MISSIONS -------------------- */
+
+.invitation-screen {
+  width: 100% !important;
+  min-height: 100dvh !important;
+  overflow-x: hidden !important;
+}
+
+/* Tous les angles sont droits */
+.mission-card,
+.mission-card::before,
+.mission-response,
+.mission-icon,
+.mission-submit,
+.mission-form textarea,
+.mission-response input,
+.mission-response select {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  border-radius: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .invitation-screen {
+    padding:
+      max(18px, env(safe-area-inset-top))
+      10px
+      max(24px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .invitation-screen::after {
+    inset: 6px !important;
+    border-radius: 0 !important;
+  }
+
+  .mission-wrapper {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 0 0 !important;
+  }
+
+  .mission-top {
+    width: 100% !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .mission-line {
+    width: 34px !important;
+    flex: 1 1 auto !important;
+  }
+
+  .mission-top h2 {
+    flex: 0 0 auto !important;
+    font-size: clamp(16px, 5vw, 21px) !important;
+    letter-spacing: 2px !important;
+    white-space: nowrap !important;
+  }
+
+  .mission-family {
+    margin: 8px 0 16px !important;
+    font-size: clamp(18px, 6vw, 26px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .missions-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin-bottom: 14px !important;
+  }
+
+  .mission-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 17px 14px !important;
+    overflow: visible !important;
+  }
+
+  .mission-card::before {
+    inset: 7px !important;
+  }
+
+  .mission-header {
+    gap: 11px !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 15px !important;
+  }
+
+  .mission-icon {
+    width: 43px !important;
+    height: 43px !important;
+    flex: 0 0 43px !important;
+    font-size: 21px !important;
+  }
+
+  .mission-number {
+    margin-bottom: 5px !important;
+    font-size: 14px !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .mission-card h3 {
+    font-size: clamp(17px, 5vw, 22px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 1px !important;
+  }
+
+  .mission-info {
+    gap: 0 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .mission-info p {
+    display: grid !important;
+    grid-template-columns: 84px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 8px !important;
+
+    margin: 0 !important;
+    padding: 10px 0 !important;
+
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  .mission-info span {
+    font-size: 11px !important;
+    letter-spacing: .5px !important;
+  }
+
+  .mission-info strong {
+    min-width: 0 !important;
+    text-align: right !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  .mission-response {
+    padding: 13px !important;
+  }
+
+  .mission-response label {
+    margin-top: 9px !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .mission-response select,
+  .mission-response input,
+  .mission-form textarea {
+    min-height: 44px !important;
+    margin-top: 7px !important;
+    padding: 11px !important;
+    font-size: 16px !important; /* évite le zoom automatique iPhone */
+  }
+
+  .mission-form {
+    width: 100% !important;
+  }
+
+  .mission-form textarea {
+    min-height: 82px !important;
+  }
+
+  .mission-submit {
+    min-height: 48px !important;
+    margin-top: 10px !important;
+    padding: 12px 10px !important;
+    font-size: clamp(13px, 4vw, 17px) !important;
+    letter-spacing: 1px !important;
+  }
+}
+
+/* -------------------- PAGE 4 : MERCI -------------------- */
+
+@media (max-width: 700px) {
+  .merci-page {
+    width: 100% !important;
+    min-height: 100dvh !important;
+    padding:
+      max(16px, env(safe-area-inset-top))
+      10px
+      max(16px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .merci-page::after {
+    inset: 6px !important;
+    border-radius: 0 !important;
+  }
+
+  .merci-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 26px 16px !important;
+    border-radius: 0 !important;
+  }
+
+  .merci-check {
+    width: 72px !important;
+    height: 72px !important;
+    margin-bottom: 16px !important;
+    font-size: 46px !important;
+  }
+
+  .merci-card h1 {
+    margin: 0 0 10px !important;
+    font-size: clamp(25px, 8vw, 38px) !important;
+    line-height: 1.05 !important;
+    letter-spacing: 2px !important;
+  }
+
+  .merci-card h2 {
+    margin-bottom: 22px !important;
+    font-size: clamp(16px, 5vw, 22px) !important;
+    line-height: 1.25 !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .merci-card p {
+    font-size: clamp(15px, 4.4vw, 19px) !important;
+    line-height: 1.6 !important;
+  }
+
+  .merci-blessing {
+    margin-top: 22px !important;
+    font-size: clamp(14px, 4vw, 18px) !important;
+  }
+
+  .merci-signature {
+    margin-top: 25px !important;
+    font-size: clamp(18px, 5vw, 23px) !important;
+  }
+}
+
+/* Très petits téléphones */
+@media (max-width: 360px) {
+  #intro .boot-layout {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+  }
+
+  #intro .left-panel {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .mission-info p {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+    font-size: 11px !important;
+  }
+
+  .mission-info span {
+    font-size: 10px !important;
+  }
+}
+
 </style>
 </head>
 <body>
 
 <audio id="musique" preload="auto" playsinline>
-  <source src="Itzik Dadya - Tamid Ohev.mp3" type="audio/mpeg">
+  <source src="musique.mp3" type="audio/mpeg">
 </audio>
 
 <div id="intro" class="boot-screen">
