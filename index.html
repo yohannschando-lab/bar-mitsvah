@@ -4325,6 +4325,15 @@ textarea {
   }
 }
 
+
+/* Validation présence / nombre d'invités */
+.guest-disabled {
+  opacity: .50 !important;
+  cursor: not-allowed !important;
+  background: rgba(0, 10, 28, .42) !important;
+  color: #7fa7b4 !important;
+}
+
 </style>
 </head>
 <body>
@@ -4451,8 +4460,8 @@ textarea {
     <h1 id="titreFamille" class="mission-family">VOTRE INVITATION</h1>
 
     <div class="public-invite-name">
-      <label for="nomInvite">NOM / FAMILLE</label>
-      <input id="nomInvite" type="text" placeholder="Votre nom ou nom de famille" required>
+      <label for="nomInvite">NOM DE FAMILLE + UN PRÉNOM</label>
+      <input id="nomInvite" type="text" placeholder="Ex. CHAMAK Michel" required>
     </div>
 
     <div class="missions-grid">
@@ -4755,10 +4764,6 @@ textarea {
     const welcomeFamily = document.getElementById("welcomeFamily");
     if (welcomeFamily) welcomeFamily.innerText = "INVITÉ";
   }
-    } catch (err) {
-      console.warn("Chargement invité :", err);
-    }
-  }
 
   function ouvrirFormulaire() {
     document.getElementById("welcomeScreen").style.display = "none";
@@ -4770,12 +4775,73 @@ textarea {
     return true;
   }
 
+
+  function gererPresence(selectId, inputId) {
+    const select = document.getElementById(selectId);
+    const input = document.getElementById(inputId);
+    if (!select || !input) return;
+
+    function appliquer() {
+      if (select.value === "non") {
+        input.value = 0;
+        input.min = 0;
+        input.required = false;
+        input.disabled = true;
+        input.classList.add("guest-disabled");
+      } else {
+        input.disabled = false;
+        input.required = true;
+        input.classList.remove("guest-disabled");
+
+        if (select.value === "oui") {
+          input.min = 2;
+          if (input.value === "" || Number(input.value) < 2) {
+            input.value = 2;
+          }
+        } else {
+          input.min = 0;
+        }
+      }
+    }
+
+    select.addEventListener("change", appliquer);
+    appliquer();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    gererPresence("presenceTefilines", "nbTefilines");
+    gererPresence("presenceReception", "nbReception");
+  });
+
   async function envoyer(e) {
     e.preventDefault();
 
     const nomInvite = document.getElementById("nomInvite").value.trim();
-    const nbTefilines = Math.max(0, Number(document.getElementById("nbTefilines").value) || 0);
-    const nbReception = Math.max(0, Number(document.getElementById("nbReception").value) || 0);
+
+    const presenceTefilines = document.getElementById("presenceTefilines").value;
+    const presenceReception = document.getElementById("presenceReception").value;
+
+    const nbTefilines =
+      presenceTefilines === "non"
+        ? 0
+        : Math.max(0, Number(document.getElementById("nbTefilines").value) || 0);
+
+    const nbReception =
+      presenceReception === "non"
+        ? 0
+        : Math.max(0, Number(document.getElementById("nbReception").value) || 0);
+
+    if (presenceTefilines === "oui" && nbTefilines <= 1) {
+      alert("Pour les Téfilines, si vous êtes présents, merci d’indiquer un nombre supérieur à 1.");
+      document.getElementById("nbTefilines").focus();
+      return;
+    }
+
+    if (presenceReception === "oui" && nbReception <= 1) {
+      alert("Pour la réception, si vous êtes présents, merci d’indiquer un nombre supérieur à 1.");
+      document.getElementById("nbReception").focus();
+      return;
+    }
 
     if (!nomInvite) {
       alert("Merci d’indiquer votre nom ou nom de famille.");
@@ -4788,9 +4854,9 @@ textarea {
       mode: "public",
       nomInvite,
       famille: nomInvite,
-      presenceTefilines: document.getElementById("presenceTefilines").value,
+      presenceTefilines,
       nbTefilines,
-      presenceReception: document.getElementById("presenceReception").value,
+      presenceReception,
       nbReception,
       message: document.getElementById("message").value
     };
