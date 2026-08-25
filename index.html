@@ -4229,6 +4229,102 @@ textarea {
   }
 }
 
+
+/* Invitation publique : identification libre, sans limite d'invités */
+.public-invite-name {
+  width: min(620px, 100%);
+  margin: 0 auto 24px;
+  padding: 14px;
+  border: 1px solid rgba(0,217,255,.5);
+  background: rgba(0,12,32,.55);
+  box-shadow: inset 0 0 18px rgba(0,217,255,.08);
+  text-align: left;
+}
+
+.public-invite-name label {
+  display: block;
+  margin-bottom: 7px;
+  color: #7beaff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.public-invite-name input {
+  width: 100%;
+  margin: 0;
+  padding: 13px;
+  border: 1px solid rgba(0,217,255,.72);
+  border-radius: 0;
+  background: rgba(0,8,24,.84);
+  color: #effcff;
+  font-size: 16px;
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .public-invite-name {
+    margin-bottom: 14px;
+    padding: 10px;
+  }
+}
+
+
+/* Adultes / enfants */
+.guest-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.guest-split > div {
+  min-width: 0;
+}
+
+.guest-split label {
+  display: block;
+  margin-top: 0 !important;
+}
+
+.guest-split input {
+  width: 100%;
+}
+
+.server-status {
+  margin-top: 10px;
+  min-height: 22px;
+  font-size: 12px;
+  letter-spacing: .7px;
+}
+
+.server-ok {
+  color: var(--green);
+  text-shadow: 0 0 10px rgba(112,255,159,.8);
+}
+
+.server-error {
+  color: #ff7b7b;
+  text-shadow: 0 0 10px rgba(255,70,70,.55);
+}
+
+@media (max-width: 520px) {
+  .guest-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .guest-split label {
+    font-size: 9px !important;
+    letter-spacing: .5px !important;
+  }
+
+  .guest-split input {
+    padding: 9px !important;
+    font-size: 16px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4352,7 +4448,12 @@ textarea {
       <div class="mission-line"></div>
     </div>
 
-    <h1 id="titreFamille" class="mission-family"></h1>
+    <h1 id="titreFamille" class="mission-family">VOTRE INVITATION</h1>
+
+    <div class="public-invite-name">
+      <label for="nomInvite">NOM / FAMILLE</label>
+      <input id="nomInvite" type="text" placeholder="Votre nom ou nom de famille" required>
+    </div>
 
     <div class="missions-grid">
       <div class="mission-card">
@@ -4380,7 +4481,7 @@ textarea {
           </select>
 
           <label>Nombre d’invités</label>
-          <input id="nbTefilines" type="number" min="0" required>
+          <input id="nbTefilines" type="number" min="0">
         </div>
       </div>
 
@@ -4410,7 +4511,7 @@ textarea {
           </select>
 
           <label>Nombre d’invités</label>
-          <input id="nbReception" type="number" min="0" required>
+          <input id="nbReception" type="number" min="0">
         </div>
       </div>
     </div>
@@ -4421,6 +4522,7 @@ textarea {
     </form>
 
     <p id="retour" class="mission-retour"></p>
+    <div id="serverStatus" class="server-status"></div>
   </div>
 </div>
 
@@ -4451,7 +4553,8 @@ textarea {
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbztKiF8kRbZ7FH4n4Cz6WAin4ho7v688RIBem41rq2gP2Ak_6LJkD7r_RtP5PjLtICz/exec";
   const params = new URLSearchParams(window.location.search);
-  const code = params.get("famille") || params.get("rsvp");
+  // Invitation publique : le même lien peut être envoyé à tout le monde.
+  const code = "PUBLIC";
 
   let invite = null;
   let progress = 0;
@@ -4649,20 +4752,9 @@ textarea {
   }
 
   async function chargerInvitePourBienvenue() {
-    try {
-      if (!code) return;
-
-      const res = await fetch(API_URL + "?code=" + encodeURIComponent(code));
-      invite = await res.json();
-
-      const welcomeFamily = document.getElementById("welcomeFamily");
-
-      if (welcomeFamily) {
-        welcomeFamily.innerText =
-          invite && invite.ok && invite.famille
-            ? invite.famille
-            : "INVITÉ";
-      }
+    const welcomeFamily = document.getElementById("welcomeFamily");
+    if (welcomeFamily) welcomeFamily.innerText = "INVITÉ";
+  }
     } catch (err) {
       console.warn("Chargement invité :", err);
     }
@@ -4671,67 +4763,31 @@ textarea {
   function ouvrirFormulaire() {
     document.getElementById("welcomeScreen").style.display = "none";
     document.getElementById("formulaire").style.display = "block";
-    chargerInvite();
   }
 
   async function chargerInvite() {
-    const res = await fetch(API_URL + "?code=" + encodeURIComponent(code));
-    invite = await res.json();
-
-    if (!invite.ok) {
-      document.getElementById("formulaire").innerHTML = "<h2>Lien invalide</h2>";
-      return;
-    }
-
-    document.getElementById("titreFamille").innerText =
-      "Invitation pour " + invite.famille;
-
-    const nbTefilines = document.getElementById("nbTefilines");
-    const nbReception = document.getElementById("nbReception");
-
-    nbTefilines.max = invite.tefilinesMax;
-    nbReception.max = invite.receptionMax;
-
-    nbTefilines.value = invite.tefilinesMax;
-    nbReception.value = invite.receptionMax;
-
-    // Les maximums restent contrôlés en arrière-plan, mais ne sont pas affichés.
-
-    nbTefilines.addEventListener("input", function () {
-      if (Number(this.value) > invite.tefilinesMax) {
-        alert("Maximum autorisé pour les Téfilines : " + invite.tefilinesMax);
-        this.value = invite.tefilinesMax;
-      }
-      if (Number(this.value) < 0) this.value = 0;
-    });
-
-    nbReception.addEventListener("input", function () {
-      if (Number(this.value) > invite.receptionMax) {
-        alert("Maximum autorisé pour la réception : " + invite.receptionMax);
-        this.value = invite.receptionMax;
-      }
-      if (Number(this.value) < 0) this.value = 0;
-    });
+    // Plus de recherche par code : invitation publique sans limite d'invités.
+    return true;
   }
 
   async function envoyer(e) {
     e.preventDefault();
 
-    const nbTefilines = Number(document.getElementById("nbTefilines").value);
-    const nbReception = Number(document.getElementById("nbReception").value);
+    const nomInvite = document.getElementById("nomInvite").value.trim();
+    const nbTefilines = Math.max(0, Number(document.getElementById("nbTefilines").value) || 0);
+    const nbReception = Math.max(0, Number(document.getElementById("nbReception").value) || 0);
 
-    if (nbTefilines > invite.tefilinesMax) {
-      alert("Maximum Téfilines : " + invite.tefilinesMax);
-      return;
-    }
-
-    if (nbReception > invite.receptionMax) {
-      alert("Maximum réception : " + invite.receptionMax);
+    if (!nomInvite) {
+      alert("Merci d’indiquer votre nom ou nom de famille.");
+      document.getElementById("nomInvite").focus();
       return;
     }
 
     const data = {
-      code,
+      code: "PUBLIC",
+      mode: "public",
+      nomInvite,
+      famille: nomInvite,
       presenceTefilines: document.getElementById("presenceTefilines").value,
       nbTefilines,
       presenceReception: document.getElementById("presenceReception").value,
@@ -4739,18 +4795,51 @@ textarea {
       message: document.getElementById("message").value
     };
 
-    const res = await fetch(API_URL, {
-      method: "POST",
-      body: JSON.stringify(data)
-    });
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      });
 
-    const result = await res.json();
+      const rawText = await res.text();
+      let result = {};
 
-    if (result.ok) {
-      document.getElementById("formulaire").style.display = "none";
-      document.getElementById("merciPage").style.display = "flex";
-    } else {
-      document.getElementById("retour").innerText = result.message || "Une erreur est survenue.";
+      try {
+        result = JSON.parse(rawText);
+      } catch (e) {
+        result = { ok: false, message: rawText || "Réponse serveur illisible." };
+      }
+
+      const serverStatus = document.getElementById("serverStatus");
+
+      if (res.ok && result.ok) {
+        if (serverStatus) {
+          serverStatus.innerText = "✓ Serveur OK — réponse enregistrée";
+          serverStatus.className = "server-status server-ok";
+        }
+
+        document.getElementById("formulaire").style.display = "none";
+        document.getElementById("merciPage").style.display = "flex";
+      } else {
+        const message = result.message || ("Erreur serveur HTTP " + res.status);
+
+        document.getElementById("retour").innerText = message;
+
+        if (serverStatus) {
+          serverStatus.innerText = "⚠ Le Google Apps Script a refusé ou n’a pas compris la requête.";
+          serverStatus.className = "server-status server-error";
+        }
+
+        console.error("Réponse Apps Script :", {
+          status: res.status,
+          result,
+          rawText
+        });
+      }
+    } catch (err) {
+      console.error(err);
+      document.getElementById("retour").innerText =
+        "Impossible d’enregistrer la réponse pour le moment.";
     }
   }
 </script>
