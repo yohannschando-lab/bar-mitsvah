@@ -4490,7 +4490,7 @@ textarea {
           </select>
 
           <label>Nombre d’invités</label>
-          <input id="nbTefilines" type="number" min="0">
+          <input id="nbTefilines" type="number" min="0" value="0">
         </div>
       </div>
 
@@ -4520,7 +4520,7 @@ textarea {
           </select>
 
           <label>Nombre d’invités</label>
-          <input id="nbReception" type="number" min="0">
+          <input id="nbReception" type="number" min="0" value="0">
         </div>
       </div>
     </div>
@@ -4794,12 +4794,17 @@ textarea {
         input.classList.remove("guest-disabled");
 
         if (select.value === "oui") {
-          input.min = 2;
-          if (input.value === "" || Number(input.value) < 2) {
-            input.value = 2;
+          // On autorise 1 personne minimum, mais on ne met plus 2 automatiquement.
+          // Le champ reste à 0 tant que l'invité n'a pas choisi son nombre.
+          input.min = 1;
+          if (input.value === "") {
+            input.value = 0;
           }
         } else {
           input.min = 0;
+          if (input.value === "") {
+            input.value = 0;
+          }
         }
       }
     }
@@ -4831,14 +4836,14 @@ textarea {
         ? 0
         : Math.max(0, Number(document.getElementById("nbReception").value) || 0);
 
-    if (presenceTefilines === "oui" && nbTefilines <= 1) {
-      alert("Pour les Téfilines, si vous êtes présents, merci d’indiquer un nombre supérieur à 1.");
+    if (presenceTefilines === "oui" && nbTefilines < 1) {
+      alert("Pour les Téfilines, si vous êtes présents, merci d’indiquer au moins 1 invité.");
       document.getElementById("nbTefilines").focus();
       return;
     }
 
-    if (presenceReception === "oui" && nbReception <= 1) {
-      alert("Pour la réception, si vous êtes présents, merci d’indiquer un nombre supérieur à 1.");
+    if (presenceReception === "oui" && nbReception < 1) {
+      alert("Pour la réception, si vous êtes présents, merci d’indiquer au moins 1 invité.");
       document.getElementById("nbReception").focus();
       return;
     }
